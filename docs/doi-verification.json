@@ -1,0 +1,79 @@
+{
+  "checkedUtc": "2026-12-21T11:36:37.709376+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL17641",
+      "catalogRowAtCheck": 42585,
+      "doi": "10.1109/TIFS.2023.3299172",
+      "crossrefDoi": "10.1109/tifs.2023.3299172",
+      "title": "NTRU+: Compact Construction of NTRU Using Simple Encoding Method",
+      "authors": [
+        "Jonghyun Kim",
+        "Jong Hwan Park"
+      ],
+      "year": 2023,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "venue": "IEEE Transactions on Information Forensics and Security",
+      "crossrefPages": "4760-4774",
+      "officialSource": "https://www.ntruplus.org/resources",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/TIFS.2023.3299172",
+      "editionNote": "The citation identifies the 2023 TIFS journal article. Catalog CL9574/row9838 identifies the 2022 ePrint 2022/1664 and carries the same DOI; the 2026 candidate specifications remain separate versions. No archive/binary equivalence or current security claim is re-reviewed."
+    },
+    {
+      "catalogId": "CL11472",
+      "catalogRowAtCheck": 35038,
+      "doi": "10.6028/NIST.FIPS.202",
+      "crossrefDoi": "10.6028/nist.fips.202",
+      "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "crossrefTitle": [
+        "SHA-3 standard :"
+      ],
+      "crossrefSubtitle": [
+        "permutation-based hash and extendable-output functions"
+      ],
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "crossrefAuthors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
+      "note": null
+    }
+  ],
+  "otherReferences": [
+    {
+      "label": "AIMer implementation specification",
+      "citation": "Jihoon Cho et al. The AIMer Signature Scheme. Specification dated 30 January 2026.",
+      "doi": null,
+      "catalogId": null,
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://aimer-signature.org/docs/AIMer_Specification_v260130.pdf",
+      "linkLabel": "Versioned AIMer specification",
+      "noDoiReason": "No DOI is printed on the consulted specification cover. Catalog identity remains unresolved after bounded exact-title searches; no absence claim is made.",
+      "note": "The dated specification already named by the lab’s source-identification record; later specifications and existing research notes remain separately scoped.",
+      "title": "The AIMer Signature Scheme",
+      "authors": [
+        "Jihoon Cho",
+        "Jincheol Ha",
+        "Seongkwang Kim",
+        "Jihoon Kwon",
+        "Byeonghak Lee",
+        "Joohee Lee",
+        "Jooyoung Lee",
+        "Sangyub Lee",
+        "Dukjae Moon",
+        "Mincheol Son",
+        "Hyojin Yoon"
+      ],
+      "date": "2026-01-30",
+      "dateKind": "Specification cover",
+      "version": "v260130"
+    }
+  ]
+}

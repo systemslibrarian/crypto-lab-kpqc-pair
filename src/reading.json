@@ -1,0 +1,29 @@
+[
+  {
+    "label": "AIMer implementation specification",
+    "citation": "Jihoon Cho et al. The AIMer Signature Scheme. Specification dated 30 January 2026.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://aimer-signature.org/docs/AIMer_Specification_v260130.pdf",
+    "linkLabel": "Versioned AIMer specification",
+    "noDoiReason": "No DOI is printed on the consulted specification cover. Catalog identity remains unresolved after bounded exact-title searches; no absence claim is made.",
+    "note": "The dated specification already named by the lab’s source-identification record; later specifications and existing research notes remain separately scoped."
+  },
+  {
+    "label": "NTRU+ construction publication",
+    "citation": "Jonghyun Kim, Jong Hwan Park. NTRU+: Compact Construction of NTRU Using Simple Encoding Method. IEEE Transactions on Information Forensics and Security 18, 2023, pp. 4760-4774.",
+    "doi": "10.1109/TIFS.2023.3299172",
+    "catalogId": "CL17641",
+    "checkedUtc": "2026-12-21",
+    "note": "The published construction reference; this DOI does not identify every later competition specification."
+  },
+  {
+    "label": "SHA-3 and SHAKE",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "Defining standard for the SHAKE functions used by the documented implementations."
+  }
+]

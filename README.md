@@ -306,3 +306,15 @@ baselined.
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **AIMer implementation specification.** Jihoon Cho et al. The AIMer Signature Scheme. Specification dated 30 January 2026. [Versioned AIMer specification](https://aimer-signature.org/docs/AIMer_Specification_v260130.pdf). The dated specification already named by the lab’s source-identification record; later specifications and existing research notes remain separately scoped.
+- **NTRU+ construction publication.** Jonghyun Kim, Jong Hwan Park. NTRU+: Compact Construction of NTRU Using Simple Encoding Method. IEEE Transactions on Information Forensics and Security 18, 2023, pp. 4760-4774. [doi:10.1109/TIFS.2023.3299172](https://doi.org/10.1109/TIFS.2023.3299172). The published construction reference; this DOI does not identify every later competition specification.
+- **SHA-3 and SHAKE.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the SHAKE functions used by the documented implementations.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
