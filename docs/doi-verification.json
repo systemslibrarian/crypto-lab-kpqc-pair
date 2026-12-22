@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T11:36:37.709376+00:00",
+  "checkedUtc": "2026-12-22T03:12:14.872649+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -44,6 +44,48 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
       "note": null
+    },
+    {
+      "doi": "10.1145/1250790.1250794",
+      "crossrefDoi": "10.1145/1250790.1250794",
+      "title": "Zero-knowledge from secure multiparty computation",
+      "authors": [
+        "Yuval Ishai",
+        "Eyal Kushilevitz",
+        "Rafail Ostrovsky",
+        "Amit Sahai"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "ACM",
+      "citation": "Yuval Ishai, Eyal Kushilevitz, Rafail Ostrovsky, Amit Sahai. Zero-knowledge from secure multiparty computation. STOC 2007, pp. 21–30, 2007.",
+      "officialSource": "https://doi.org/10.1145/1250790.1250794",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/1250790.1250794",
+      "catalogId": "CL10328",
+      "checkedUtc": "2026-12-22T03:12:14.869483+00:00",
+      "catalogRowAtCheck": 33741,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.1007/3-540-47721-7_12",
+      "crossrefDoi": "10.1007/3-540-47721-7_12",
+      "title": "How To Prove Yourself: Practical Solutions to Identification and Signature Problems",
+      "authors": [
+        "Amos Fiat",
+        "Adi Shamir"
+      ],
+      "editors": [],
+      "year": 1987,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-47721-7_12",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-47721-7_12",
+      "catalogId": "CL14559",
+      "checkedUtc": "2026-12-22T03:12:14.872476+00:00",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-47721-7_12",
+      "editionNote": "CRYPTO 1986 proceedings published in 1987. Crossref omits the year; the year follows the publisher citation, not the later online archive date.",
+      "catalogRowAtCheck": 38627,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
     }
   ],
   "otherReferences": [
@@ -75,5 +117,44 @@
       "dateKind": "Specification cover",
       "version": "v260130"
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:12:14.872607+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1109/TIFS.2023.3299172",
+        "catalogId": "CL17641",
+        "catalogRowAtCheck": 42585,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "The published construction reference; this DOI does not identify every later competition specification."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.202",
+        "catalogId": "CL11472",
+        "catalogRowAtCheck": 35038,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Defining standard for the SHAKE functions used by the documented implementations."
+      },
+      {
+        "doi": "10.1145/1250790.1250794",
+        "catalogId": "CL10328",
+        "catalogRowAtCheck": 33741,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "The original MPC-in-the-head approach supplies construction background for AIMer’s proof-and-signature design. AIMer’s official specification separately fixes its symmetric primitive, repetitions and encodings."
+      },
+      {
+        "doi": "10.1007/3-540-47721-7_12",
+        "catalogId": "CL14559",
+        "catalogRowAtCheck": 38627,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "The original Fiat–Shamir approach supplies background for the hash-derived challenge in the AIMer signature path. It is distinct from NTRU+ key encapsulation and is not a proof of the entire browser implementation."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four relevant Master Catalog work selections for signature constructions and their implementation components. Original construction papers, implementation research and normative standards preferred. Historical construction and optimization readings are distinct from the current implementation specifications; no cryptanalytic curation or new scientific acceptance credit."
 }
