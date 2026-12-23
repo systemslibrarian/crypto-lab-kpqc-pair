@@ -85,11 +85,12 @@
         <p>A key encapsulation mechanism lets a sender and recipient arrive at the same secret without sending that secret directly. A digital signature lets anyone check that a message came from the holder of a signing key and was not changed. This lab runs both jobs with Korea's KpqC final algorithms, then opens the machinery that makes each one distinct.</p>
       </section>
 
+      <!-- The exhibit strip: one numbered tab per exhibit. The number is aria-hidden, so each tab is named by its title. -->
       <nav class="tabs" aria-label="KpqC Pair exhibits">
-        <div class="tab-list" role="tablist" aria-label="KpqC Pair panes">
-          <button class="tab-btn" role="tab" id="tab-ntruplus" aria-selected="false" aria-controls="panel-ntruplus" data-panel="ntruplus" tabindex="-1">01 NTRU+</button>
-          <button class="tab-btn active" role="tab" id="tab-aimer" aria-selected="true" aria-controls="panel-aimer" data-panel="aimer">02 AIMer</button>
-          <button class="tab-btn" role="tab" id="tab-set" aria-selected="false" aria-controls="panel-set" data-panel="set" tabindex="-1">03 The Set</button>
+        <div class="tab-list exhibit-strip" role="tablist" aria-label="KpqC Pair panes">
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-ntruplus" aria-selected="false" aria-controls="panel-ntruplus" data-panel="ntruplus" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> NTRU+</button>
+          <button class="tab-btn exhibit-strip-item active" role="tab" id="tab-aimer" aria-selected="true" aria-controls="panel-aimer" data-panel="aimer"><span class="exhibit-strip-num" aria-hidden="true">02</span> AIMer</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-set" aria-selected="false" aria-controls="panel-set" data-panel="set" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> The Set</button>
         </div>
       </nav>
 
@@ -133,8 +134,8 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer class="scripture-footer">
-        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. &mdash; 1 Corinthians 10:31</p>
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>

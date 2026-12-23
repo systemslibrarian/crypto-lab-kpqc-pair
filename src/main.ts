@@ -34,7 +34,14 @@ function selectPane(pane: Pane, focus = false): void {
 }
 
 tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectPane(tab.dataset.panel as Pane))
+  // A click on a tab of the exhibit strip shows its panel and brings the
+  // panel's top to just under the sticky top bar (the panels' scroll-margin-top).
+  // Arrow keys leave the page where it is, so the strip stays in view.
+  tab.addEventListener('click', () => {
+    const pane = tab.dataset.panel as Pane
+    selectPane(pane)
+    document.querySelector<HTMLElement>(`#panel-${pane}`)?.scrollIntoView({ block: 'start' })
+  })
   tab.addEventListener('keydown', (event) => {
     let nextIndex: number | null = null
     if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length

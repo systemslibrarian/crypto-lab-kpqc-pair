@@ -24,7 +24,10 @@
  * oracle earns its keep: the strip looked bounded, and one third of it was not.
  * The fix moves the boundary onto every `.tab-btn` (`--control-border`, 5.75:1
  * against the page) and collapses adjacent edges with a negative margin, so no
- * tab depends on its position in the strip for a visible edge.
+ * tab depends on its position in the strip for a visible edge. The shared
+ * exhibit strip that later replaced that tab look keeps the rule: every
+ * `.exhibit-strip-item` draws its own top and left border in
+ * `--control-border`, and the list draws the right and bottom edge.
  *
  * The shared top bar's `.cl-btn`, baselined in older labs at ~1.49:1, already
  * draws its edge from `--cl-ink` here and clears 3:1 — which is why the entries

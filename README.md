@@ -290,12 +290,6 @@ finding the first full drive produced — the last tab button delineated by a 1.
 fill because it inherited no border — was fixed in `src/style.css` rather than
 baselined.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -326,3 +320,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

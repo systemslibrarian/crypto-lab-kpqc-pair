@@ -69,19 +69,71 @@ body {
 .eyebrow { margin: 0; color: var(--accent-text); font: 700 0.7rem/1.3 var(--mono); letter-spacing: 0.14em; }
 .eyebrow.signal { color: var(--signal-text); }
 
-.tabs { position: sticky; top: 63px; z-index: 20; margin: 0 0 1.5rem; padding: 0.55rem 0; background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: blur(12px); }
-.tab-list { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 8px; overflow: hidden; }
-/* Each tab draws its own boundary rather than borrowing the strip's. An
-   unselected tab's fill is --surface on --bg, which is 1.08:1 — nowhere near
-   the 3:1 WCAG 1.4.11 wants — so the border is the only thing delineating it.
-   Drawn on the strip instead, the LAST tab inherits no edge of its own and
-   fails the non-text gate while its siblings pass on their dividers. */
-.tab-btn { min-height: 46px; border: 1px solid var(--control-border); background: var(--surface); color: var(--text-dim); font: 700 0.82rem/1 var(--mono); letter-spacing: 0.04em; cursor: pointer; }
-.tab-btn + .tab-btn { margin-left: -1px; }
-.tab-btn:hover { color: var(--text); background: var(--surface-strong); }
-.tab-btn.active { color: var(--accent-ink); background: var(--accent); box-shadow: inset 0 -3px 0 var(--accent-ink); }
+/* The exhibit strip, the same in every lab: one row of numbered cells on a
+   desktop, two columns on a phone, the open tab underlined in the accent. The
+   tabs keep .tab-btn (src/main.ts selects them by it) and add .exhibit-strip-item.
+   --strip-line is --control-border: 5.75:1 on the page, 5.31:1 on a cell and
+   4.58:1 on a hovered cell. An unselected cell's --surface fill is only 1.08:1
+   on --bg, so its lines are what delineate it (WCAG 1.4.11). Each cell draws its
+   top and left line as a real border, not an inset box-shadow, because
+   e2e/nontext.ts judges a tab's boundary by its borders; the list draws the
+   right and bottom edge, so no cell depends on a neighbour for a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+/* #app: the lab's own focus ring (3px, offset 3px) would be clipped by the strip's rounded edge. */
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
-.panel { min-height: 34rem; }
+/* A click on a tab brings its panel's top to just under the sticky top bar. */
+.panel { min-height: 34rem; scroll-margin-top: 4.5rem; }
 .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.25rem; }
 .panel-heading > div { max-width: 72ch; }
 .panel-heading h2 { margin: 0.2rem 0 0.45rem; font-size: clamp(1.35rem, 2.5vw, 2rem); }
@@ -105,7 +157,8 @@ input[type="number"] { width: 6rem; min-height: 42px; padding: 0.45rem 0.55rem; 
 .verdict-neutral { color: var(--text-dim); background: var(--surface-raised); }
 .verdict-pass { border-color: var(--ok); color: var(--text); background: color-mix(in oklab, var(--ok) 12%, var(--surface)); }
 .verdict-pass .verdict-icon { color: var(--ok-text); }
-.verdict-fail { position: sticky; top: 128px; z-index: 15; border-color: var(--bad); color: var(--text); background: color-mix(in oklab, var(--bad) 14%, var(--surface)); }
+/* Sticks just under the top bar (the exhibit strip above the panels no longer sticks). */
+.verdict-fail { position: sticky; top: 4.5rem; z-index: 15; border-color: var(--bad); color: var(--text); background: color-mix(in oklab, var(--bad) 14%, var(--surface)); }
 .verdict-fail .verdict-icon { color: var(--bad-text); }
 .verdict-alarm { border-color: var(--alarm); color: var(--text); background: color-mix(in oklab, var(--alarm) 14%, var(--surface)); }
 .verdict-alarm .verdict-icon { color: var(--alarm-text); }
@@ -166,9 +219,6 @@ input[type="number"] { width: 6rem; min-height: 42px; padding: 0.45rem 0.55rem; 
 .sources ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
 .sources li { margin: 0.35rem 0; }
 
-.scripture-footer { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.83rem; }
-.scripture-footer p { margin: 0.45rem 0; }
-
 @media (max-width: 820px) {
   .trace-grid, .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pipeline > div:nth-child(2) { border-right: 0; }
@@ -187,7 +237,6 @@ input[type="number"] { width: 6rem; min-height: 42px; padding: 0.45rem 0.55rem; 
 }
 
 @media (max-width: 480px) {
-  .tab-btn { font-size: 0.72rem; }
   .trace-grid, .pipeline, .metrics, .artifact-grid, .family-column { grid-template-columns: 1fr; }
   .pipeline > div { border-right: 0; border-bottom: 1px solid var(--border); }
   .pipeline > div:last-child { border-bottom: 0; }
@@ -198,19 +247,38 @@ input[type="number"] { width: 6rem; min-height: 42px; padding: 0.45rem 0.55rem; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* The end of the page, the same in every lab: Further reading, Related demos and
+   the verse, after <main> and inside #app, so they share the exhibits' column. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+/* #app: the lab's `#app a` rule (underlined accent text) would otherwise win over these. */
+#app .related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+#app .related-demos a:hover,
+#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
