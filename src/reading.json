@@ -40,7 +40,7 @@
     "doi": "10.1109/TIFS.2024.3471074",
     "catalogId": "CL26382",
     "checkedUtc": "2026-12-23",
-    "note": "A classical chosen-ciphertext attack that recovers the session key of NTRU+ as first published, showing that its parameter sets missed the claimed IND-CCA security, with flaws in the proof and a proposed fix. Chosen ciphertexts are what the decapsulation check in the NTRU+ exhibit must reject."
+    "note": "A classical chosen-ciphertext attack that recovers the session key of NTRU+ as published in IEEE TIFS 2023, showing that none of its suggested parameter sets met the claimed IND-CCA security, with flaws in the proof and a proposed fix. Read it beside the NTRU+ exhibit’s caveat that rejecting one edited ciphertext is not a test of every malformed input an attacker can choose."
   },
   {
     "label": "SHA-3 and SHAKE",
