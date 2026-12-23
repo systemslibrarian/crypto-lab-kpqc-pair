@@ -1,0 +1,18 @@
+[
+  {
+    "id": "quantum-vault-kpqc",
+    "title": "Quantum Vault KpqC"
+  },
+  {
+    "id": "mpcith-sign",
+    "title": "MPCitH Sign"
+  },
+  {
+    "id": "ntru-classic",
+    "title": "NTRU Classic"
+  },
+  {
+    "id": "kem-trap",
+    "title": "KEM Trap"
+  }
+]

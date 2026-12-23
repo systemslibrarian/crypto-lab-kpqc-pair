@@ -86,6 +86,88 @@
       "editionNote": "CRYPTO 1986 proceedings published in 1987. Crossref omits the year; the year follows the publisher citation, not the later online archive date.",
       "catalogRowAtCheck": 38627,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.1145/3576915.3616579",
+      "title": "AIM: Symmetric Primitive for Shorter Signatures with Stronger Security",
+      "authors": [
+        "Seongkwang Kim",
+        "Jincheol Ha",
+        "Mincheol Son",
+        "Byeonghak Lee",
+        "Dukjae Moon",
+        "Joohee Lee",
+        "Sangyub Lee",
+        "Jihoon Kwon",
+        "Jihoon Cho",
+        "Hyojin Yoon",
+        "Jooyoung Lee"
+      ],
+      "year": 2023,
+      "venue": "Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "401-415",
+      "citation": "Seongkwang Kim, Jincheol Ha, Mincheol Son, Byeonghak Lee, Dukjae Moon, Joohee Lee, Sangyub Lee, Jihoon Kwon, Jihoon Cho, Hyojin Yoon, Jooyoung Lee. AIM: Symmetric Primitive for Shorter Signatures with Stronger Security. ACM CCS 2023, pp. 401–415, 2023.",
+      "catalogId": "CL10276",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3576915.3616579",
+      "catalogIdentityStatus": "Title, year and first author matched to the Master Catalog row and to OpenAlex on 2026-12-23.",
+      "abstractCheck": "The note was checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1007/978-3-032-25333-0_3",
+      "title": "Magic Pot: Cryptanalysis of Full AIM2 in the Standard and Related-/reused-Key Settings Using New Elimination Framework",
+      "authors": [
+        "Alex Biryukov",
+        "Pablo García Fernández",
+        "Aleksei Udovenko"
+      ],
+      "year": 2026,
+      "venue": "Advances in Cryptology – EUROCRYPT 2026 (Lecture Notes in Computer Science)",
+      "pages": "63-90",
+      "citation": "Alex Biryukov, Pablo García Fernández, Aleksei Udovenko. Magic Pot: Cryptanalysis of Full AIM2 in the Standard and Related-/reused-Key Settings Using New Elimination Framework. Advances in Cryptology – EUROCRYPT 2026, LNCS, pp. 63–90, 2026.",
+      "catalogId": "CL6291",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-25333-0_3",
+      "catalogIdentityStatus": "Title, year and first author matched to the Master Catalog row and to OpenAlex on 2026-12-23.",
+      "abstractCheck": "OpenAlex holds no abstract for this DOI; the note restates the title and the lab’s own research update on the AIMer exhibit (ePrint 2026/903, the catalog row’s ePrint number)."
+    },
+    {
+      "doi": "10.1109/TIFS.2024.3471074",
+      "title": "Cryptanalysis on “NTRU+: Compact Construction of NTRU Using Simple Encoding Method”",
+      "authors": [
+        "Joohee Lee",
+        "Hansol Ryu",
+        "Minju Lee",
+        "Jaehui Park"
+      ],
+      "year": 2024,
+      "venue": "IEEE Transactions on Information Forensics and Security",
+      "volume": "19",
+      "pages": "9508-9517",
+      "citation": "Joohee Lee, Hansol Ryu, Minju Lee, Jaehui Park. Cryptanalysis on “NTRU+: Compact Construction of NTRU Using Simple Encoding Method”. IEEE Transactions on Information Forensics and Security 19, 2024, pp. 9508–9517.",
+      "catalogId": "CL26382",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tifs.2024.3471074",
+      "catalogIdentityStatus": "Title, year and first author matched to the Master Catalog row and to OpenAlex on 2026-12-23.",
+      "abstractCheck": "The note was checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1109/ACCESS.2026.3745946",
+      "title": "Correlation Power Analysis Key-Recovery Attack on the AIMer Digital Signature",
+      "authors": [
+        "Jaeseung Han",
+        "Dong-Guk Han"
+      ],
+      "year": 2026,
+      "venue": "IEEE Access",
+      "volume": "14",
+      "pages": "163430-163445",
+      "citation": "Jaeseung Han, Dong-Guk Han. Correlation Power Analysis Key-Recovery Attack on the AIMer Digital Signature. IEEE Access 14, 2026, pp. 163430–163445.",
+      "catalogId": "CL27569",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/access.2026.3745946",
+      "catalogIdentityStatus": "Title, year and first author matched to the Master Catalog row and to OpenAlex on 2026-12-23.",
+      "abstractCheck": "The note was checked against the OpenAlex abstract."
     }
   ],
   "otherReferences": [

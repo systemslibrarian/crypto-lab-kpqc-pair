@@ -11,12 +11,36 @@
     "note": "The dated specification already named by the lab’s source-identification record; later specifications and existing research notes remain separately scoped."
   },
   {
+    "label": "Original AIM paper",
+    "citation": "Seongkwang Kim, Jincheol Ha, Mincheol Son, Byeonghak Lee, Dukjae Moon, Joohee Lee, Sangyub Lee, Jihoon Kwon, Jihoon Cho, Hyojin Yoon, Jooyoung Lee. AIM: Symmetric Primitive for Shorter Signatures with Stronger Security. ACM CCS 2023, pp. 401–415, 2023.",
+    "doi": "10.1145/3576915.3616579",
+    "catalogId": "CL10276",
+    "checkedUtc": "2026-12-23",
+    "note": "Proposes the AIM one-way function, whose power-map S-boxes over a binary field were chosen after a refined study of algebraic attacks, and joins it to the BN++ proof system to make the AIMer signature. The AIMer exhibit evaluates the later AIM2 version of this function stage by stage."
+  },
+  {
+    "label": "Cryptanalysis of full AIM2",
+    "citation": "Alex Biryukov, Pablo García Fernández, Aleksei Udovenko. Magic Pot: Cryptanalysis of Full AIM2 in the Standard and Related-/reused-Key Settings Using New Elimination Framework. Advances in Cryptology – EUROCRYPT 2026, LNCS, pp. 63–90, 2026.",
+    "doi": "10.1007/978-3-032-25333-0_3",
+    "catalogId": "CL6291",
+    "checkedUtc": "2026-12-23",
+    "note": "The published version of ePrint 2026/903, which the AIMer exhibit’s research update cites: a new algebraic elimination framework attacks the full AIM2 one-way function, in the standard setting and with related or reused keys. The exhibit gives its key-recovery cost and why it is not a practical break of one honestly generated key."
+  },
+  {
     "label": "NTRU+ construction publication",
     "citation": "Jonghyun Kim, Jong Hwan Park. NTRU+: Compact Construction of NTRU Using Simple Encoding Method. IEEE Transactions on Information Forensics and Security 18, 2023, pp. 4760-4774.",
     "doi": "10.1109/TIFS.2023.3299172",
     "catalogId": "CL17641",
     "checkedUtc": "2026-12-21",
     "note": "The published construction reference; this DOI does not identify every later competition specification."
+  },
+  {
+    "label": "Chosen-ciphertext attack on NTRU+",
+    "citation": "Joohee Lee, Hansol Ryu, Minju Lee, Jaehui Park. Cryptanalysis on “NTRU+: Compact Construction of NTRU Using Simple Encoding Method”. IEEE Transactions on Information Forensics and Security 19, 2024, pp. 9508–9517.",
+    "doi": "10.1109/TIFS.2024.3471074",
+    "catalogId": "CL26382",
+    "checkedUtc": "2026-12-23",
+    "note": "A classical chosen-ciphertext attack that recovers the session key of NTRU+ as first published, showing that its parameter sets missed the claimed IND-CCA security, with flaws in the proof and a proposed fix. Chosen ciphertexts are what the decapsulation check in the NTRU+ exhibit must reject."
   },
   {
     "label": "SHA-3 and SHAKE",
@@ -41,5 +65,13 @@
     "catalogId": "CL14559",
     "checkedUtc": "2026-12-22",
     "note": "The original Fiat–Shamir approach supplies background for the hash-derived challenge in the AIMer signature path. It is distinct from NTRU+ key encapsulation and is not a proof of the entire browser implementation."
+  },
+  {
+    "label": "Power-analysis key recovery on AIMer",
+    "citation": "Jaeseung Han, Dong-Guk Han. Correlation Power Analysis Key-Recovery Attack on the AIMer Digital Signature. IEEE Access 14, 2026, pp. 163430–163445.",
+    "doi": "10.1109/ACCESS.2026.3745946",
+    "catalogId": "CL27569",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers an AIMer secret key from the power use of signing on an ARM Cortex-M4 microcontroller. The targeted operations run in every repetition, so one AIMer-128f signature gives 33 traces: the same 33 repetitions the AIMer exhibit slices out of a signature. This lab’s WASM makes no side-channel claims."
   }
 ]

@@ -224,17 +224,6 @@ npm run test:e2e     # claims gate: real crypto, tamper, negative claims
 The Playwright projects build and serve the production bundle themselves on port
 **4713**; `npm run test:a11y` and `npm run test:e2e` need no server running first.
 
-## Related Demos
-
-- [Quantum Vault KpqC](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/)
-  — the other two KpqC finalists, SMAUG-T and HAETAE. Pair with this lab for all four.
-- [MPCitH Sign](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/) — the
-  general MPC-in-the-Head construction that AIMer instantiates.
-- [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/) — the
-  original NTRU line that NTRU+ descends from.
-- [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) — why a KEM must
-  fail closed on a malformed ciphertext, which is the discipline NTRU+ mirrors here.
-
 ## Build & Verify
 
 **37 tests, all green:**
@@ -311,12 +300,29 @@ baselined.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **AIMer implementation specification.** Jihoon Cho et al. The AIMer Signature Scheme. Specification dated 30 January 2026. [Versioned AIMer specification](https://aimer-signature.org/docs/AIMer_Specification_v260130.pdf). The dated specification already named by the lab’s source-identification record; later specifications and existing research notes remain separately scoped.
+- **Original AIM paper.** Seongkwang Kim, Jincheol Ha, Mincheol Son, Byeonghak Lee, Dukjae Moon, Joohee Lee, Sangyub Lee, Jihoon Kwon, Jihoon Cho, Hyojin Yoon, Jooyoung Lee. AIM: Symmetric Primitive for Shorter Signatures with Stronger Security. ACM CCS 2023, pp. 401–415, 2023. [doi:10.1145/3576915.3616579](https://doi.org/10.1145/3576915.3616579). Proposes the AIM one-way function, whose power-map S-boxes over a binary field were chosen after a refined study of algebraic attacks, and joins it to the BN++ proof system to make the AIMer signature. The AIMer exhibit evaluates the later AIM2 version of this function stage by stage.
+- **Cryptanalysis of full AIM2.** Alex Biryukov, Pablo García Fernández, Aleksei Udovenko. Magic Pot: Cryptanalysis of Full AIM2 in the Standard and Related-/reused-Key Settings Using New Elimination Framework. Advances in Cryptology – EUROCRYPT 2026, LNCS, pp. 63–90, 2026. [doi:10.1007/978-3-032-25333-0_3](https://doi.org/10.1007/978-3-032-25333-0_3). The published version of ePrint 2026/903, which the AIMer exhibit’s research update cites: a new algebraic elimination framework attacks the full AIM2 one-way function, in the standard setting and with related or reused keys. The exhibit gives its key-recovery cost and why it is not a practical break of one honestly generated key.
 - **NTRU+ construction publication.** Jonghyun Kim, Jong Hwan Park. NTRU+: Compact Construction of NTRU Using Simple Encoding Method. IEEE Transactions on Information Forensics and Security 18, 2023, pp. 4760-4774. [doi:10.1109/TIFS.2023.3299172](https://doi.org/10.1109/TIFS.2023.3299172). The published construction reference; this DOI does not identify every later competition specification.
+- **Chosen-ciphertext attack on NTRU+.** Joohee Lee, Hansol Ryu, Minju Lee, Jaehui Park. Cryptanalysis on “NTRU+: Compact Construction of NTRU Using Simple Encoding Method”. IEEE Transactions on Information Forensics and Security 19, 2024, pp. 9508–9517. [doi:10.1109/TIFS.2024.3471074](https://doi.org/10.1109/TIFS.2024.3471074). A classical chosen-ciphertext attack that recovers the session key of NTRU+ as first published, showing that its parameter sets missed the claimed IND-CCA security, with flaws in the proof and a proposed fix. Chosen ciphertexts are what the decapsulation check in the NTRU+ exhibit must reject.
 - **SHA-3 and SHAKE.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the SHAKE functions used by the documented implementations.
 - **Original MPC-in-the-head approach.** Yuval Ishai, Eyal Kushilevitz, Rafail Ostrovsky, Amit Sahai. Zero-knowledge from secure multiparty computation. STOC 2007, pp. 21–30, 2007. [doi:10.1145/1250790.1250794](https://doi.org/10.1145/1250790.1250794). The original MPC-in-the-head approach supplies construction background for AIMer’s proof-and-signature design. AIMer’s official specification separately fixes its symmetric primitive, repetitions and encodings.
 - **Original Fiat–Shamir approach.** Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987. [doi:10.1007/3-540-47721-7_12](https://doi.org/10.1007/3-540-47721-7_12). The original Fiat–Shamir approach supplies background for the hash-derived challenge in the AIMer signature path. It is distinct from NTRU+ key encapsulation and is not a proof of the entire browser implementation.
+- **Power-analysis key recovery on AIMer.** Jaeseung Han, Dong-Guk Han. Correlation Power Analysis Key-Recovery Attack on the AIMer Digital Signature. IEEE Access 14, 2026, pp. 163430–163445. [doi:10.1109/ACCESS.2026.3745946](https://doi.org/10.1109/ACCESS.2026.3745946). Recovers an AIMer secret key from the power use of signing on an ARM Cortex-M4 microcontroller. The targeted operations run in every repetition, so one AIMer-128f signature gives 33 traces: the same 33 repetitions the AIMer exhibit slices out of a signature. This lab’s WASM makes no side-channel claims.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Quantum Vault KpqC](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/)
+- [MPCitH Sign](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/)
+- [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/)
+- [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/)
+
+<!-- END GENERATED RELATED DEMOS -->
