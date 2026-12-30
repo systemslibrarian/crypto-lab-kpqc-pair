@@ -6,6 +6,8 @@
  * These run against the production build (see `playwright.config.ts`), so the
  * WASM these tests drive is the WASM a visitor gets.
  */
+import { readFileSync } from 'node:fs'
+
 import { expect, test, type Page } from '@playwright/test'
 
 // Faults are confined to a fresh test page's real WASM boundary. No production
@@ -17,7 +19,7 @@ async function observeEngine(page: Page): Promise<void> {
     const wrap = (result: any): any => {
       const instance = result.instance ?? result
       const exports = { ...instance.exports }
-      // q maps to AIMer-128f verify / NTRU+768 decapsulate in pinned 0.2.0.
+      // q maps to AIMer-128f verify / NTRU+768 decapsulate in 0.2.0 and 0.2.1.
       const check = exports.q
       exports.q = (...args: number[]): number => {
         review.checks += 1
@@ -367,4 +369,11 @@ test('research note is visible and preserves the attack-model limits', async ({ 
   await expect(note).toContainText('preprint')
   await expect(note).toContainText('Core-SVP')
   await expect(note).toContainText('not demonstrated production-key recovery')
+})
+
+test('the source note names the package version that is installed', async ({ page }) => {
+  const installed = JSON.parse(
+    readFileSync(new URL('../node_modules/@killd21/kpqc/package.json', import.meta.url), 'utf8'),
+  ).version
+  await expect(page.locator('#aimer-source')).toContainText(`@killd21/kpqc@${installed}`)
 })

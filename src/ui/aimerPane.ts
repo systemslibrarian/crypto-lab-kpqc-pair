@@ -23,11 +23,11 @@ export function renderAimerPane(root: HTMLElement): void {
 
     <details class="transcript-caveat" id="aimer-source">
       <summary>Which AIMer implementation does this lab run?</summary>
-      <p>The browser loads AIMer-128f from the npm package <code>@killd21/kpqc@0.2.0</code>.
+      <p>The browser loads AIMer-128f from the npm package <code>@killd21/kpqc@${__KPQC_VERSION__}</code>.
       Its WebAssembly binary is 127,927 bytes. Its SHA-256 digest is <code>${AIMER_128F_WASM_SHA256}</code>.</p>
       <p>The C sources in the <a href="https://github.com/killd21/kpqc-js/tree/9886cfb59fac204fdf2947bfab5ac4964c7f3fea/vendor/AIMer">tagged vendor directory</a>
       match the archive identified by the <a href="https://aimer-signature.org/docs/AIMer_Specification_v260130.pdf">January 30, 2026 specification</a>.
-      The prebuilt binary in that Git tag has a different digest. Use the npm digest above to identify the bytes running here.</p>
+      The AIMer binary is the same in versions 0.2.0 and 0.2.1. The prebuilt binary in that Git tag has a different digest. Use the npm digest above to identify the bytes running here.</p>
     </details>
 
     <div class="control-strip">

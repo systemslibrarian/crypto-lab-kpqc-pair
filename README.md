@@ -24,7 +24,7 @@ against their reference implementations:
   closed.
 
 Both run as the **KpqC reference implementations compiled to WebAssembly**
-(`@killd21/kpqc` 0.2.0). Nothing here is a simulation or a toy stand-in. Two pieces
+(`@killd21/kpqc` 0.2.1). Nothing here is a simulation or a toy stand-in. Two pieces
 are additionally hand-rolled in TypeScript so they can be inspected on screen — the
 AIM2 forward evaluation (`src/aimer/aim.ts`) and the NTRU+ ring multiplication
 (`src/ntruplus/ring.ts`) — and each is cross-checked against the reference rather
@@ -49,7 +49,9 @@ cross-implementation-scrutinized than the NIST FIPS selections. See
 
 The [January 30, 2026 specification](https://aimer-signature.org/docs/AIMer_Specification_v260130.pdf) prints the SHA-256 digest of its [reference archive](https://github.com/samsungsds-opensource/AIMer/blob/e47c497f3552c234e0ca8368df9bb629af9608ce/AIMer-package.zip) on the cover. The archive matches that digest, `d7bbdb28e70dad021da2057bc0b4802585770cbc2d7449acfcd770d8bc624521`. All 30 C sources and headers and all six known-answer response files in the [vendor directory at the npm release tag](https://github.com/killd21/kpqc-js/tree/9886cfb59fac204fdf2947bfab5ac4964c7f3fea/vendor/AIMer) match the corresponding archive files byte for byte.
 
-The lockfile pins the published `@killd21/kpqc@0.2.0` package by integrity hash. Its `wasm/aimer.wasm` is 127,927 bytes with SHA-256 `84891f67519658f64544b34bf472a3a7206fd054bc19a815a554438207a96805`. The [binary stored under the Git tag](https://github.com/killd21/kpqc-js/blob/9886cfb59fac204fdf2947bfab5ac4964c7f3fea/packages/kpqc/wasm/aimer.wasm) is 128,195 bytes with SHA-256 `e66de0d791066401e26814f3afaa688b7bc8dce2998ca13de0b573e2c823bb63`. The lab displays and tests the digest of the npm artifact it loads. The evidence identifies the source archive and the two distributed binaries. Reproducing the npm compilation remains a separate check.
+The lockfile pins the published `@killd21/kpqc@0.2.1` package by integrity hash. Its `wasm/aimer.wasm` is the same file as in version 0.2.0: 127,927 bytes with SHA-256 `84891f67519658f64544b34bf472a3a7206fd054bc19a815a554438207a96805`. The [binary stored under the Git tag](https://github.com/killd21/kpqc-js/blob/9886cfb59fac204fdf2947bfab5ac4964c7f3fea/packages/kpqc/wasm/aimer.wasm) is 128,195 bytes with SHA-256 `e66de0d791066401e26814f3afaa688b7bc8dce2998ca13de0b573e2c823bb63`. The lab displays and tests the digest of the npm artifact it loads. The evidence identifies the source archive and the two distributed binaries. Reproducing the npm compilation remains a separate check.
+
+**NTRU+ binary in 0.2.1.** Version 0.2.1, published on December 3, 2026, has a new `wasm/ntruplus.wasm` (54,668 bytes, SHA-256 `67c2657135e114f6b532b8d764059b1a52354f28cfa9b45c4d392769b8e8629d`; it was 56,042 bytes in 0.2.0). Its other WebAssembly files are unchanged. On December 30, 2026 the two versions were run against each other with NTRU+768: in 300 exchanges with mixed key generation, encapsulation and decapsulation, both versions recovered the same secret, and both rejected the same 300 ciphertexts with one flipped bit. The new binary also reproduces the pinned KAT record. These checks do not say what changed in the C source, which was not compared.
 
 ## Research status — historical AIM2 implementation
 
@@ -62,7 +64,7 @@ acceptance by unmodified reference verifiers without signing queries. This is a
 **demonstrated result reported in a preprint**, not an attack on AIM2 inversion
 or a blanket break of MPC-in-the-Head.
 
-This lab retains the historical AIM2 path in `@killd21/kpqc` 0.2.0. Its pinned
+This lab retains the historical AIM2 path in `@killd21/kpqc` 0.2.1. Its pinned
 vendor source contains the implicated zero-factor equations. The paper's forgery
 has **not yet been independently reproduced against this lab's shipped WASM**.
 The authors' artifact was unavailable when this update was prepared; a forged
@@ -226,17 +228,17 @@ The Playwright projects build and serve the production bundle themselves on port
 
 ## Build & Verify
 
-**37 tests, all green:**
+**39 tests, all green:**
 
 | Suite | Count | What it proves |
 | --- | --- | --- |
-| Unit + KAT (`npm test`) | **15** in 3 files | Official KAT record 0 reproduced for both algorithms; AIM2 image equals the public key's; per-repetition blocks load-bearing; ring reduction, safe-integer coefficients, parameters, and engine-error classification |
-| Claims gate (`npm run test:e2e`) | **20** | Both real round trips, tamper rejection, interrupted-engine refusal and retry, pending-message retirement, same-value no-op, mismatch rendering, hidden-panel integrity, and visible negative claims |
+| Unit + KAT (`npm test`) | **16** in 3 files | Official KAT record 0 reproduced for both algorithms; AIM2 image equals the public key's; per-repetition blocks load-bearing; ring reduction, safe-integer coefficients, parameters, and engine-error classification |
+| Claims gate (`npm run test:e2e`) | **21** | Both real round trips, tamper rejection, interrupted-engine refusal and retry, pending-message retirement, same-value no-op, mismatch rendering, hidden-panel integrity, visible negative claims, and the package version named on the page |
 | Accessibility gate (`npm run test:a11y`) | **2** | 13 driven states each, at 1280px and 380px — 26 scanned states |
 
 **KAT provenance.** `src/kat/fixtures.ts` pins record 0 of the KpqC reference
-packages as shipped in `@killd21/kpqc` 0.2.0 (vendored at commit
-`9886cfb5`): `vendor/AIMer/KAT/aimer-128f/PQCsignKAT_48.rsp` and
+packages as shipped in `@killd21/kpqc` (vendored at commit
+`9886cfb5`, version 0.2.0): `vendor/AIMer/KAT/aimer-128f/PQCsignKAT_48.rsp` and
 `vendor/NTRUplus/KAT/NTRU+768/PQCkemKAT_2336.rsp`. The seed
 `061550…1FFA1` is the 48-byte value the shared `PQCgenKAT` generator draws for
 record 0 from the standard entropy input `00 01 … 2F`, which is why one seed serves
